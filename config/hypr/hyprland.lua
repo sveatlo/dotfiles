@@ -16,6 +16,8 @@ local mainMod = "SUPER"
 local scripts_dir = "~/src/scripts/"
 local menu = "rofi -modi drun -show drun"
 
+hl.plugin.load("/usr/lib/libhy3.so")
+
 -- nil on the first parse, which runs before plugins load.
 -- Hyprland re-parses once hy3 is up, so the guarded blocks below apply then.
 local hy3 = hl.plugin.hy3
@@ -154,7 +156,7 @@ if hy3 then
 	hl.bind(mainMod .. " + SHIFT + j", hy3.move_window("d"))
 end
 
-hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen({ mode = "", action = "toggle" }))
+hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen({ action = "toggle" }))
 hl.bind(mainMod .. " + T", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + SHIFT + T", hl.dsp.window.cycle_next({ next = true, floating = true }))
 hl.bind(mainMod .. " + SHIFT + S", hl.dsp.window.pin())
@@ -428,7 +430,6 @@ hl.config({
 })
 
 hl.on("hyprland.start", function()
-	hl.exec_cmd("hyprpm reload -n")
 	hl.exec_cmd("uwsm app -- waybar -c ~/.config/waybar/config-hyprland")
 	hl.exec_cmd("uwsm app -- udiskie")
 	hl.exec_cmd("uwsm app -- wl-paste -t text --watch clipman store -P")
