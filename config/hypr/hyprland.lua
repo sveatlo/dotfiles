@@ -111,6 +111,8 @@ if hy3 then
 end
 
 hl.bind(mainMod .. " + SHIFT + ALT + Z", hl.dsp.exec_cmd("uwsm stop"))
+hl.bind("switch:on:Lid Switch", hl.dsp.exec_cmd(scripts_dir .. "lid.sh close"), { locked = true })
+hl.bind("switch:off:Lid Switch", hl.dsp.exec_cmd(scripts_dir .. "lid.sh open"), { locked = true })
 hl.bind(mainMod .. " + CTRL + L", hl.dsp.exec_cmd("loginctl lock-session"))
 hl.bind(mainMod .. " + P", hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + ALT + P", hl.dsp.exec_cmd("wldash"))
