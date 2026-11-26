@@ -6,9 +6,11 @@ internal=eDP-1
 case "$1" in
 close)
 	external=$(hyprctl monitors -j | jq --arg n "$internal" '[.[] | select(.name != $n)] | length')
-	[ "$external" -gt 0 ] && hyprctl keyword monitor "$internal,disable"
+	if [ "$external" -gt 0 ]; then
+		hyprctl eval "hl.monitor({ output = '$internal', disabled = true })"
+	fi
 	;;
 open)
-	hyprctl keyword monitor "$internal,highres,auto,1.5"
+	hyprctl eval "hl.monitor({ output = '$internal', mode = 'highres', position = 'auto', scale = '1.5' })"
 	;;
 esac
