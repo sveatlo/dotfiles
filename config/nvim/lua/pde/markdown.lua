@@ -90,7 +90,7 @@ return {
 		ft = { "markdown", "norg", "rmd", "org", "codecompanion" },
 		config = function(_, opts)
 			require("render-markdown").setup(opts)
-			Snacks.toggle({
+			require("snacks").toggle({
 				name = "Render Markdown",
 				get = function()
 					return require("render-markdown.state").enabled

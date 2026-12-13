@@ -8,6 +8,7 @@ return {
 			"nvim-lua/plenary.nvim",
 			"MunifTanjim/nui.nvim",
 			"ibhagwan/fzf-lua",
+			{ "ColinKennedy/mega.cmdparse", dependencies = { "ColinKennedy/mega.logging" } },
 			{
 				"HakonHarnes/img-clip.nvim",
 				event = "VeryLazy",
@@ -31,7 +32,7 @@ return {
 			providers = {
 				claude = {
 					endpoint = "https://api.anthropic.com",
-					auth_type = "max",
+					auth_type = "subscription",
 					model = "claude-sonnet-4-6",
 					extra_request_body = {
 						max_tokens = 8192,
