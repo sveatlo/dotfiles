@@ -16,8 +16,6 @@ local mainMod = "SUPER"
 local scripts_dir = "~/src/scripts/"
 local menu = "rofi -modi drun -show drun"
 
-hl.plugin.load("/usr/lib/libhy3.so")
-
 -- nil on the first parse, which runs before plugins load.
 -- Hyprland re-parses once hy3 is up, so the guarded blocks below apply then.
 local hy3 = hl.plugin.hy3
@@ -432,6 +430,7 @@ hl.config({
 })
 
 hl.on("hyprland.start", function()
+	hl.exec_cmd("hyprpm reload")
 	hl.exec_cmd("systemctl --user start hyprland-xdg-autostart.target")
 	hl.exec_cmd("waybar -c ~/.config/waybar/config-hyprland")
 	hl.exec_cmd("kdeconnect-indicator")
