@@ -117,6 +117,7 @@ export JAVA_HOME=/usr/lib/jvm/default
 # Android
 export ANDROID_HOME=/opt/android-sdk
 export NDK_HOME=/opt/android-ndk
+export ANDROID_AVD_HOME="$HOME/.config/.android/avd"
 
 # Rust
 export PATH="$PATH:$HOME/.cargo/bin"
