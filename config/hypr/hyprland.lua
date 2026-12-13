@@ -434,6 +434,7 @@ hl.config({
 hl.on("hyprland.start", function()
 	hl.exec_cmd("systemctl --user start hyprland-xdg-autostart.target")
 	hl.exec_cmd("waybar -c ~/.config/waybar/config-hyprland")
+	hl.exec_cmd("kdeconnect-indicator")
 	hl.exec_cmd("udiskie")
 	hl.exec_cmd("wl-paste -t text --watch clipman store -P")
 	hl.exec_cmd("libinput-gestures")

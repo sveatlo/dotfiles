@@ -158,6 +158,7 @@
     "on-click-right": "gsimplecal &!"
   },
   "tray": {
-    "icon-size": 15
+    "icon-size": 15,
+    "show-passive-items": true
   }
 }
